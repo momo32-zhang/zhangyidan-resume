@@ -261,7 +261,8 @@ document.querySelector("#match-role").addEventListener("click", () => {
     : `目标岗位：${role}。现有简历关键词未找到明确匹配项；这不代表能力不足，建议补充该岗位相关课程、项目或技能证据。`);
 });
 
-// Camera is requested only after explicit opt-in. MediaPipe is loaded on demand.
+// Camera starts only after explicit opt-in. MediaPipe loads on demand; when its CDN or
+// model is unavailable, fall back to lightweight camera-motion swipes.
 const gestureButton = document.querySelector("#gesture-toggle");
 const gestureStatus = document.querySelector("#gesture-status");
 let gestureStream = null;
@@ -271,12 +272,13 @@ let gestureCooldown = 0;
 let lastGestureX = null;
 let lastGestureTime = 0;
 let gestureVideo = null;
+let gestureMode = "off";
 let selectedExperienceIndex = -1;
 const experienceCards = [...document.querySelectorAll(".experience-card")];
 experienceCards.forEach((card, index) => {
   card.tabIndex = 0;
   card.setAttribute("role", "button");
-  card.setAttribute("aria-label", `定位到第 ${index + 1} 段经历：${card.querySelector("h3")?.textContent || "经历"}`);
+  card.setAttribute("aria-label", "定位到第 " + (index + 1) + " 段经历：" + (card.querySelector("h3")?.textContent || "经历"));
   card.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
@@ -300,26 +302,103 @@ async function stopGestureMode(message = "手势已关闭") {
   gestureDetector = null;
   gestureVideo?.remove();
   gestureVideo = null;
+  gestureMode = "off";
+  lastGestureX = null;
   gestureButton.setAttribute("aria-pressed", "false");
   gestureButton.textContent = "开启手势模式";
   gestureStatus.textContent = message;
 }
+function cameraErrorMessage(error) {
+  if (error.name === "NotAllowedError" || error.name === "PermissionDeniedError") return "摄像头权限未开启。请在浏览器网站设置中允许摄像头后重试。";
+  if (error.name === "NotFoundError" || error.name === "DevicesNotFoundError") return "没有检测到可用摄像头；仍可用触屏或键盘浏览经历。";
+  if (error.name === "NotReadableError" || error.name === "TrackStartError") return "摄像头可能正被其他应用占用，请关闭其他应用后重试。";
+  return "摄像头无法启动。请通过 HTTPS 地址打开，并检查浏览器的摄像头权限。";
+}
+async function requestGestureCamera() {
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "user" }, width: { ideal: 320 }, height: { ideal: 240 } },
+      audio: false,
+    });
+  } catch (error) {
+    if (error.name !== "OverconstrainedError" && error.name !== "ConstraintNotSatisfiedError") throw error;
+    return navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+  }
+}
+async function loadHandDetector() {
+  const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm");
+  const files = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm");
+  const options = {
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+    },
+    runningMode: "VIDEO",
+    numHands: 1,
+  };
+  try {
+    return await vision.HandLandmarker.createFromOptions(files, {
+      ...options,
+      baseOptions: { ...options.baseOptions, delegate: "GPU" },
+    });
+  } catch {
+    return vision.HandLandmarker.createFromOptions(files, options);
+  }
+}
+function runMotionSwipeFallback() {
+  const sample = document.createElement("canvas");
+  sample.width = 64;
+  sample.height = 48;
+  const context = sample.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Canvas unavailable");
+  let previous = null;
+  let previousCenter = null;
+  let nextSampleAt = 0;
+  gestureMode = "motion";
+  gestureStatus.textContent = "摄像头已开启：手势模型暂不可用，已切换为挥手控制。请在镜头内向左或向右挥手。";
+  const detectMotion = (now) => {
+    if (!gestureStream || !gestureVideo) return;
+    if (now >= nextSampleAt && gestureVideo.readyState >= 2) {
+      nextSampleAt = now + 120;
+      context.drawImage(gestureVideo, 0, 0, sample.width, sample.height);
+      const frame = context.getImageData(0, 0, sample.width, sample.height).data;
+      if (previous) {
+        let count = 0;
+        let weightedX = 0;
+        for (let y = 5; y < 43; y += 1) for (let x = 5; x < 59; x += 1) {
+          const offset = (y * sample.width + x) * 4;
+          const current = frame[offset] * 0.299 + frame[offset + 1] * 0.587 + frame[offset + 2] * 0.114;
+          const before = previous[offset] * 0.299 + previous[offset + 1] * 0.587 + previous[offset + 2] * 0.114;
+          if (Math.abs(current - before) > 30) { count += 1; weightedX += x; }
+        }
+        if (count > 24) {
+          const center = weightedX / count;
+          if (previousCenter !== null && now > gestureCooldown && Math.abs(center - previousCenter) > 7) {
+            const base = selectedExperienceIndex >= 0 ? selectedExperienceIndex : 0;
+            const direction = center < previousCenter ? 1 : -1;
+            selectExperience((base + direction + experienceCards.length) % experienceCards.length);
+            gestureCooldown = now + 1200;
+            gestureStatus.textContent = "已切换经历。请在镜头内向左或向右挥手继续切换。";
+            previousCenter = null;
+          } else previousCenter = center;
+        }
+      }
+      previous = frame;
+    }
+    gestureRaf = requestAnimationFrame(detectMotion);
+  };
+  detectMotion(performance.now());
+}
 gestureButton.addEventListener("click", async () => {
   if (gestureStream) return stopGestureMode();
-  if (!navigator.mediaDevices?.getUserMedia) {
-    gestureStatus.textContent = "当前环境无法访问摄像头；仍可用下方按钮或键盘浏览经历。";
+  if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    gestureStatus.textContent = "当前浏览器无法访问摄像头。请通过 HTTPS 地址打开，并允许摄像头权限。";
     return;
   }
   gestureButton.disabled = true;
-  gestureStatus.textContent = "正在加载手势识别…";
+  gestureStatus.textContent = "正在请求摄像头权限…";
   try {
-    const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm");
-    const files = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm");
-    gestureDetector = await vision.HandLandmarker.createFromOptions(files, {
-      baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate: "GPU" },
-      runningMode: "VIDEO", numHands: 1,
-    });
-    gestureStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+    // Ask for permission first; model/CDN failures won't hide the browser prompt.
+    gestureStream = await requestGestureCamera();
     gestureVideo = document.createElement("video");
     gestureVideo.className = "gesture-preview";
     gestureVideo.autoplay = true;
@@ -330,12 +409,33 @@ gestureButton.addEventListener("click", async () => {
     await gestureVideo.play();
     gestureButton.setAttribute("aria-pressed", "true");
     gestureButton.textContent = "关闭手势模式";
+    gestureStatus.textContent = "摄像头已开启，正在加载手势识别…";
+
+    let detectorTimeout;
+    let fallbackStarted = false;
+    const detectorPromise = loadHandDetector();
+    detectorPromise.then((lateDetector) => {
+      if (fallbackStarted || !gestureStream) lateDetector.close();
+    }).catch(() => {});
+    try {
+      gestureDetector = await Promise.race([
+        detectorPromise,
+        new Promise((_, reject) => { detectorTimeout = setTimeout(() => reject(new Error("timeout")), 12000); }),
+      ]);
+      clearTimeout(detectorTimeout);
+    } catch {
+      clearTimeout(detectorTimeout);
+      fallbackStarted = true;
+      runMotionSwipeFallback();
+      return;
+    }
+
+    gestureMode = "hand";
     gestureStatus.textContent = "摄像头已开启：张开手掌，向左/右移动切换经历。";
     const detect = () => {
       if (!gestureDetector || !gestureVideo || gestureVideo.readyState < 2) return (gestureRaf = requestAnimationFrame(detect));
       const now = performance.now();
-      const result = gestureDetector.detectForVideo(gestureVideo, now);
-      const hand = result.landmarks?.[0];
+      const hand = gestureDetector.detectForVideo(gestureVideo, now).landmarks?.[0];
       if (hand) {
         const openPalm = [8, 12, 16, 20].every((tip, i) => hand[tip].y < hand[[6, 10, 14, 18][i]].y);
         if (openPalm && now > gestureCooldown) {
@@ -354,7 +454,7 @@ gestureButton.addEventListener("click", async () => {
     };
     detect();
   } catch (error) {
-    await stopGestureMode(error.name === "NotAllowedError" ? "摄像头权限未授予，手势未开启。" : "手势组件或摄像头不可用；请使用常规导航浏览。");
+    await stopGestureMode(cameraErrorMessage(error));
   } finally {
     gestureButton.disabled = false;
   }
