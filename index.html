@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="张译丹的个人简历探索站：国际经济与贸易、数字贸易实践与交互式简历体验。"
+    />
+    <meta name="theme-color" content="#f3f8ff" />
+    <title>张译丹 — 数字贸易与 AI 应用简历</title>
+    <link rel="stylesheet" href="./styles.css?v=mobile-layout-2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="cursor cursor--dot" aria-hidden="true"></div>
+    <div class="cursor cursor--ring" aria-hidden="true"></div>
+    <canvas id="particle-field" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand__mark" data-bind="initials">D/C</span>
+        <span class="brand__text">DANIEL · DIGITAL TRADE</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#work">作品</a>
+        <a href="#experience">经历</a>
+        <a href="#case-study">项目</a>
+        <a href="#resume-lab">简历问答</a>
+        <a href="#capabilities">能力</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+        <button
+          class="menu-button"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="移动端导航">
+        <a href="#work"><span>01</span>作品</a>
+        <a href="#experience"><span>02</span>经历</a>
+        <a href="#case-study"><span>03</span>项目</a>
+        <a href="#resume-lab"><span>04</span>简历问答</a>
+        <a href="#capabilities"><span>03</span>能力</a>
+        <a href="#about"><span>04</span>关于</a>
+        <a href="#contact"><span>05</span>联系</a>
+      </nav>
+      <p>TRADE MEETS DATA.<br />IDEAS BECOME EXPERIENCE.</p>
+    </div>
+
+    <main id="main">
+      <section class="hero section-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero__copy">
+          <div class="eyebrow reveal">
+            <span class="status-dot"></span>
+            <span data-bind="availability">正在构建第一份前端作品集</span>
+          </div>
+          <h1 id="hero-title" class="hero__title">
+            <span class="reveal">张译丹<span class="hero-name-en">ZHANG YIDAN</span></span>
+            <span class="reveal hero__title-accent">贸易 × AI</span>
+            <span class="reveal hero-title-last">让经历形成连接</span>
+          </h1>
+          <p class="hero__intro reveal" data-bind="intro">
+            国际经济与贸易背景，加上 Photoshop、Illustrator、After Effects 的视觉表达，
+            正在把复杂需求变成清楚、好用的 AI 产品前端。
+          </p>
+          <div class="hero__actions reveal">
+            <a class="button button--primary magnetic" href="#experience">
+              <span>探索我的经历</span>
+              <span aria-hidden="true">↘</span>
+            </a>
+            <a class="text-link" href="#about">
+              认识张译丹
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-label="交互式 3D 个人名片">
+          <div class="trade-orbit" aria-hidden="true"><span>TRADE</span><span>DATA</span><span>AI</span></div>
+          <div class="orbit orbit--one"></div>
+          <div class="orbit orbit--two"></div>
+          <div class="hero-card">
+            <div class="hero-card__top">
+              <span>PROFILE / 001</span>
+              <span>HANGZHOU · CN</span>
+            </div>
+            <div class="hero-card__portrait">
+              <img
+                src="./assets/portrait-autumn.jpg"
+                alt="张译丹个人照片"
+                fetchpriority="high"
+              />
+              <span class="portrait-overlay" aria-hidden="true"></span>
+            </div>
+            <div class="hero-card__bottom">
+              <span data-bind="name">张译丹 / Daniel</span>
+              <span>2024 — 2028</span>
+            </div>
+          </div>
+          <div class="floating-note floating-note--top">
+            <span>DESIGN</span>
+            <strong>TRADE · RESEARCH</strong>
+          </div>
+          <div class="floating-note floating-note--bottom">
+            <span>BUILD</span>
+            <strong>DATA · AI · PEOPLE</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-study section-shell" id="case-study" aria-labelledby="case-title">
+        <div class="section-heading section-heading--stacked">
+          <div><span class="section-index">01 / PERSONAL PROJECT</span><h2 id="case-title">简历网站<br />也是我的案例</h2></div>
+          <p>开发中 · 个人作品。尝试把简历从静态信息表变成可探索、可提问的个人介绍体验。</p>
+        </div>
+        <div class="case-grid">
+          <article><span>01 / 问题</span><h3>经历不少，重点难被看见</h3><p>把国际贸易学习、数字化调研、校园实践和 AI 产品兴趣放在同一条清楚的叙事里。</p></article>
+          <article><span>02 / 组织</span><h3>从材料到可浏览的故事</h3><p>以教育、实践、竞赛与志愿服务为主线，逐步补入职责、过程和可核实证据。</p></article>
+          <article><span>03 / 已实现</span><h3>响应式页面与轻交互</h3><p>现有站点包含主题切换、移动导航、滚动显现、经历浏览与首屏名片倾斜效果。</p></article>
+          <article><span>04 / 下一步</span><h3>本地简历问答与岗位分析</h3><p>当前先用公开简历材料做可解释的本地匹配演示；真实 AI 模型接入仍待配置服务端。</p></article>
+        </div>
+      </section>
+
+      <section class="resume-lab section-shell" id="resume-lab" aria-labelledby="lab-title">
+        <div class="section-heading section-heading--stacked"><div><span class="section-index">02 / INTERACTIVE DEMO</span><h2 id="lab-title">问问简历</h2></div><p>无需上传文件。回答基于页面中的已提供资料，以规则匹配展示依据，不冒充生成式 AI。</p></div>
+        <div class="lab-panel"><label for="resume-question">选择一个问题</label><div class="lab-controls"><select id="resume-question"><option value="summary">用 30 秒介绍一下张译丹</option><option value="trade">她有哪些数字贸易相关经历？</option><option value="team">她的组织协作能力体现在哪？</option><option value="role">匹配 AI 产品/数字贸易岗位的优势是什么？</option></select><button class="button button--primary" id="ask-resume" type="button">生成回答 <span aria-hidden="true">→</span></button></div><div class="lab-answer" id="lab-answer" aria-live="polite"><span>简历助手 · 本地演示</span><p>选择问题后，这里会展示对应经历和匹配依据。</p></div><label class="role-label" for="role-input">或输入目标岗位关键词</label><div class="lab-controls"><input id="role-input" type="text" placeholder="例如：数字贸易、AI 产品运营" /><button class="text-link" id="match-role" type="button">分析匹配 →</button></div></div>
+      </section>
+
+      <div class="gesture-bar section-shell"><div><strong>想试试手势浏览？</strong><span>摄像头仅在你点击开启后启用。也可用按钮、触屏或键盘切换经历。</span></div><button class="text-link" id="gesture-toggle" type="button" aria-pressed="false">开启手势模式</button><span id="gesture-status" class="gesture-status" aria-live="polite">手势未启用</span></div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>FRONT-END</span><span>ART DIRECTION</span><span>MOTION</span>
+          <span>INTERACTION</span><span>VISUAL SYSTEMS</span><span>CREATIVE CODE</span>
+          <span>FRONT-END</span><span>ART DIRECTION</span><span>MOTION</span>
+          <span>INTERACTION</span><span>VISUAL SYSTEMS</span><span>CREATIVE CODE</span>
+        </div>
+      </div>
+
+      <section class="work section-shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <span class="section-index">03 / FEATURED PROJECT</span>
+            <h2 id="work-title">个人项目</h2>
+          </div>
+          <p>
+            当前展示正在开发的个人简历网站，清楚区分已完成体验与后续计划。
+          </p>
+        </div>
+
+        <div class="project-grid" id="project-grid" aria-live="polite"></div>
+
+        <div class="empty-project reveal" id="empty-project">
+          <div>
+            <span>IN PROGRESS · PERSONAL PROJECT</span>
+            <strong>简历探索站 · 持续开发中</strong>
+          </div>
+          <p>
+            这是个人项目，不代表商业产品或已完成的 AI 服务。当前已实现响应式页面、主题切换、经历交互和本地问答演示；手势浏览是访客主动开启的实验功能。
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="experience section-shell"
+        id="experience"
+        aria-labelledby="experience-title"
+      >
+        <div class="section-heading section-heading--stacked">
+          <div>
+            <span class="section-index">02</span>
+            <h2 id="experience-title">SELECTED<br />EXPERIENCE</h2>
+          </div>
+          <p>
+            不是把所有经历堆在一起，而是选择能说明
+            <strong>研究、沟通、组织与产品理解</strong> 的真实片段。
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="experience-card reveal">
+            <div class="experience-card__meta">
+              <span>01 / RESEARCH</span>
+              <span>课程研究 · 进行中</span>
+            </div>
+            <h3>AI 赋能产品贸易研究</h3>
+            <p>
+              以 AI 赋能产品为研究对象，参与课程研究中的资料梳理、
+              数据口径比较和图表结构设计，关注人工智能如何体现在国际贸易格局中。
+            </p>
+            <div class="experience-card__tags">
+              <span>AI Product</span>
+              <span>WTO / UN Comtrade</span>
+              <span>Data Storytelling</span>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-card__meta">
+              <span>02 / FIELD RESEARCH</span>
+              <span>实践调研</span>
+            </div>
+            <h3>县域实体零售数字化调研</h3>
+            <p>
+              参与县域实体零售数字化相关调研，从线下零售场景、
+              用户需求和转型路径出发，理解业务问题如何转化为产品与数据需求。
+            </p>
+            <div class="experience-card__tags">
+              <span>User Insight</span>
+              <span>Retail</span>
+              <span>Digital Transformation</span>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-card__meta">
+              <span>03 / CAMPUS SERVICE</span>
+              <span>SSDC</span>
+            </div>
+            <h3>资助实践与活动主持</h3>
+            <p>
+              参与校资助实践相关事务与活动组织，
+              曾主持企业为家庭经济困难学生捐赠过冬物资的活动。
+            </p>
+            <div class="experience-card__tags">
+              <span>Organization</span>
+              <span>Communication</span>
+              <span>Service</span>
+            </div>
+          </article>
+
+          <article class="experience-card reveal">
+            <div class="experience-card__meta">
+              <span>04 / CAMPUS COMMUNITY</span>
+              <span>精弘网络</span>
+            </div>
+            <h3>校园论坛实践</h3>
+            <p>
+              参与校园论坛相关工作，接触学生社区的内容与用户场景，
+              积累对信息组织、沟通协作和校园产品需求的理解。
+            </p>
+            <div class="experience-card__tags">
+              <span>Community</span>
+              <span>Content</span>
+              <span>Collaboration</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="volunteer-strip reveal">
+          <span>VOLUNTEER EXPERIENCE</span>
+          <p>
+            RoboCup 机器人世界杯 · 浙江省人民医院 · 竹峰轻云支教 ·
+            半山青少年志愿服务
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="capabilities section-shell"
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div class="section-heading section-heading--stacked">
+          <div>
+            <span class="section-index">03</span>
+            <h2 id="capabilities-title">MY EDGE</h2>
+          </div>
+          <p>
+            我的优势来自于三种视角的交汇：
+            <strong>业务理解、视觉表达和前端实现</strong>。
+          </p>
+        </div>
+
+        <div class="capability-list">
+          <article class="capability-card reveal">
+            <div class="capability-card__number">01</div>
+            <div class="capability-card__visual visual-ps" aria-hidden="true">
+              <span>P</span><span>S</span>
+            </div>
+            <div class="capability-card__copy">
+              <span>IMAGE &amp; LAYERING</span>
+              <h3>Photoshop</h3>
+              <p>图像处理、版式拆解、色彩与视觉氛围。</p>
+            </div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__number">02</div>
+            <div class="capability-card__visual visual-ai" aria-hidden="true">
+              <svg viewBox="0 0 240 180" role="presentation">
+                <path d="M30 130 120 30l90 100-90 20Z" />
+                <circle cx="30" cy="130" r="8" />
+                <circle cx="120" cy="30" r="8" />
+                <circle cx="210" cy="130" r="8" />
+                <circle cx="120" cy="150" r="8" />
+              </svg>
+            </div>
+            <div class="capability-card__copy">
+              <span>VECTOR &amp; SYSTEMS</span>
+              <h3>Illustrator</h3>
+              <p>图标、字体构成、视觉系统与矢量表达。</p>
+            </div>
+          </article>
+
+          <article class="capability-card reveal">
+            <div class="capability-card__number">03</div>
+            <div class="capability-card__visual visual-ae" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="capability-card__copy">
+              <span>TIME &amp; MOTION</span>
+              <h3>After Effects</h3>
+              <p>动效节奏、转场、图层动画与叙事表达。</p>
+            </div>
+          </article>
+
+          <article class="capability-card capability-card--accent reveal">
+            <div class="capability-card__number">04</div>
+            <div class="capability-card__visual visual-fed" aria-hidden="true">
+              <span>&lt;</span><span>/&gt;</span>
+            </div>
+            <div class="capability-card__copy">
+              <span>NEXT CHAPTER</span>
+              <h3>Front-end</h3>
+              <p>正在学习 HTML、CSS、JavaScript，把审美变成可用产品。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="process-strip reveal">
+          <span>观察</span><i></i><span>构图</span><i></i><span>动起来</span>
+          <i></i><span>写进浏览器</span><i></i><span>验证</span>
+        </div>
+      </section>
+
+      <section class="about section-shell" id="about" aria-labelledby="about-title">
+        <div class="about__title">
+          <span class="section-index">04</span>
+          <h2 id="about-title">ABOUT<br />DANIEL</h2>
+        </div>
+
+        <div class="about__content">
+          <p class="about__lead reveal">
+            我是张译丹，英文名 Daniel。
+            我正在把
+            <em>“理解业务”</em>
+            与
+            <em>“把界面做出来”</em>
+            连在一起。
+          </p>
+          <p class="reveal">
+            我就读于浙江工业大学国际经济与贸易专业，目前大三。
+            视觉工具是 Photoshop、Illustrator 和 After Effects，
+            现在正在学习前端，希望把版式、色彩和动效带进浏览器。
+          </p>
+          <p class="reveal">
+            当前目标岗位是 <strong>AI 产品前端</strong>。
+            我希望从真实需求出发，与产品、算法和设计协作，
+            把 AI 能力做成清楚、可靠、愿意被使用的界面。
+          </p>
+
+          <div class="about__facts reveal">
+            <div>
+              <span>BACKGROUND</span>
+              <strong>国际经济与贸易 · 大三</strong>
+            </div>
+            <div>
+              <span>TARGET ROLE</span>
+              <strong data-bind="role">AI 产品前端</strong>
+            </div>
+            <div>
+              <span>CURRENT MODE</span>
+              <strong>Business × Visual × Code</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact__top reveal">
+          <span class="section-index">05</span>
+          <span>HAVE A PROJECT OR AN OPPORTUNITY?</span>
+        </div>
+        <h2 id="contact-title" class="reveal">
+          LET'S MAKE<br />
+          <span>SOMETHING REAL.</span>
+        </h2>
+        <div class="contact__actions reveal">
+          <a class="button button--light" id="email-link" href="#">
+            <span>联系方式请线下获取</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="social-links">
+            <a id="github-link" href="#" aria-label="GitHub">GitHub</a>
+            <a href="#top">Back to top ↑</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> <span data-bind="name">张译丹 / Daniel</span></span>
+      <span>DESIGNED WITH INTENTION. BUILT WITH CURIOSITY.</span>
+      <button class="text-button" type="button" data-open-disclosure>AI 协作说明</button>
+    </footer>
+
+    <dialog class="project-dialog" id="project-dialog">
+      <button class="dialog-close" type="button" aria-label="关闭项目详情">×</button>
+      <div class="project-dialog__content" id="project-dialog-content"></div>
+    </dialog>
+
+    <dialog class="disclosure-dialog" id="disclosure-dialog">
+      <button class="dialog-close" type="button" aria-label="关闭说明">×</button>
+      <span class="section-index">TRANSPARENCY</span>
+      <h2>AI 协作说明</h2>
+      <p>
+        本网站的视觉方向、代码实现与文案打磨使用了 AI 协作。
+        个人信息、项目经历与成果数据以本人提供的真实材料为准，
+        所有关键内容应在发布前由本人确认并记录修改过程。
+      </p>
+      <p>
+        当前处于作品搭建阶段，未写入任何未经证实的获奖、实习或业务数据。
+      </p>
+    </dialog>
+
+    <script src="./profile.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
+
+

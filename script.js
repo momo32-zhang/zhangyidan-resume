@@ -1,0 +1,502 @@
+const data = window.PORTFOLIO_DATA;
+const prefersFinePointer = window.matchMedia("(pointer: fine)").matches;
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Ambient blue/pink particle field. Reduced motion gets a still field.
+const particleCanvas = document.querySelector("#particle-field");
+const particleContext = particleCanvas?.getContext("2d");
+if (particleCanvas && particleContext) {
+  let particleWidth = 0;
+  let particleHeight = 0;
+  let particles = [];
+  const pointer = { x: -1000, y: -1000, px: -1000, py: -1000, pulse: 0 };
+  const resizeParticles = () => {
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    particleWidth = window.innerWidth;
+    particleHeight = window.innerHeight;
+    particleCanvas.width = particleWidth * ratio;
+    particleCanvas.height = particleHeight * ratio;
+    particleCanvas.style.width = `${particleWidth}px`;
+    particleCanvas.style.height = `${particleHeight}px`;
+    particleContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(72, Math.max(28, Math.floor(particleWidth / 19)));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * particleWidth,
+      y: Math.random() * particleHeight,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.8 + 0.6,
+      pink: Math.random() > 0.55,
+    }));
+  };
+  resizeParticles();
+  window.addEventListener("resize", resizeParticles, { passive: true });
+  window.addEventListener("pointermove", (event) => {
+    pointer.px = pointer.x; pointer.py = pointer.y;
+    pointer.x = event.clientX; pointer.y = event.clientY;
+  }, { passive: true });
+  window.addEventListener("pointerdown", (event) => { pointer.x = event.clientX; pointer.y = event.clientY; pointer.pulse = 1; }, { passive: true });
+  const drawParticles = () => {
+    particleContext.clearRect(0, 0, particleWidth, particleHeight);
+    if (pointer.x > 0 && pointer.y > 0) {
+      const halo = particleContext.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 205);
+      halo.addColorStop(0, "rgba(237,120,189,.22)");
+      halo.addColorStop(.48, "rgba(101,153,245,.13)");
+      halo.addColorStop(1, "rgba(108,158,255,0)");
+      particleContext.fillStyle = halo;
+      particleContext.fillRect(pointer.x - 205, pointer.y - 205, 410, 410);
+      if (pointer.pulse > 0) {
+        const radius = (1 - pointer.pulse) * 118;
+        particleContext.beginPath(); particleContext.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+        particleContext.strokeStyle = `rgba(237,120,189,${pointer.pulse * .6})`;
+        particleContext.lineWidth = 2; particleContext.stroke();
+        pointer.pulse = Math.max(0, pointer.pulse - .035);
+      }
+    }
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (!prefersReducedMotion) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10 || p.x > particleWidth + 10) p.vx *= -1;
+        if (p.y < -10 || p.y > particleHeight + 10) p.vy *= -1;
+      }
+      const dx = p.x - pointer.x; const dy = p.y - pointer.y;
+      const distance = Math.hypot(dx, dy);
+      if (!prefersReducedMotion && distance < 190 && distance > 0) {
+        const pull = (1 - distance / 190) * 2.6;
+        p.x += dx / distance * pull;
+        p.y += dy / distance * pull;
+      }
+      const color = p.pink ? "237,120,189" : "101,153,245";
+      particleContext.beginPath(); particleContext.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      particleContext.fillStyle = `rgba(${color},.94)`; particleContext.shadowBlur = 16; particleContext.shadowColor = `rgba(${color},.72)`; particleContext.fill();
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j]; const d = Math.hypot(p.x - q.x, p.y - q.y);
+        if (d < 145) {
+          particleContext.beginPath(); particleContext.moveTo(p.x, p.y); particleContext.lineTo(q.x, q.y);
+          particleContext.strokeStyle = `rgba(${p.pink ? "237,120,189" : "101,153,245"},${(1 - d / 145) * 0.22})`;
+          particleContext.lineWidth = 0.7; particleContext.stroke();
+        }
+      }
+    }
+    particleContext.shadowBlur = 0;
+    if (!prefersReducedMotion) requestAnimationFrame(drawParticles);
+  };
+  drawParticles();
+}
+
+const bindings = document.querySelectorAll("[data-bind]");
+bindings.forEach((element) => {
+  const key = element.dataset.bind;
+  if (data.identity[key]) {
+    element.textContent = data.identity[key];
+  }
+});
+
+document.title = `${data.identity.name} — Front-end Portfolio`;
+
+const yearElement = document.querySelector("#year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+const emailLink = document.querySelector("#email-link");
+const githubLink = document.querySelector("#github-link");
+const behanceLink = document.querySelector("#behance-link");
+
+if (data.links.email) {
+  emailLink.href = `mailto:${data.links.email}`;
+} else {
+  emailLink.href = "#";
+  emailLink.setAttribute("aria-disabled", "true");
+  emailLink.addEventListener("click", (event) => {
+    event.preventDefault();
+  });
+}
+
+for (const [key, element] of [
+  ["github", githubLink],
+  ["behance", behanceLink],
+]) {
+  if (!element) continue;
+  const href = data.links[key];
+  if (href) {
+    element.href = href;
+    element.target = "_blank";
+    element.rel = "noreferrer";
+  } else {
+    element.hidden = true;
+  }
+}
+
+const projectGrid = document.querySelector("#project-grid");
+const emptyProject = document.querySelector("#empty-project");
+const projectDialog = document.querySelector("#project-dialog");
+const projectDialogContent = document.querySelector("#project-dialog-content");
+
+function renderProjects() {
+  projectGrid.innerHTML = "";
+
+  data.projects.forEach((project, projectIndex) => {
+    const article = document.createElement("article");
+    article.className = `project-card reveal project-card--${project.accent || "blue"}`;
+    article.style.setProperty("--project-order", projectIndex);
+    article.innerHTML = `
+      <button class="project-card__button" type="button" aria-label="查看项目：${project.title}">
+        <span class="project-card__meta">
+          <span>${project.index}</span>
+          <span>${project.category}</span>
+          <span>${project.year}</span>
+        </span>
+        <span class="project-card__art" aria-hidden="true">
+          <span class="project-card__wire"></span>
+          <span class="project-card__word">${project.title}</span>
+          <span class="project-card__badge">CASE STUDY ↗</span>
+        </span>
+        <span class="project-card__body">
+          <span class="project-card__heading">
+            <strong>${project.title}</strong>
+            <span>${project.subtitle}</span>
+          </span>
+          <span class="project-card__summary">${project.summary}</span>
+          <span class="project-card__tags">
+            ${project.tags.map((tag) => `<span>${tag}</span>`).join("")}
+          </span>
+        </span>
+      </button>
+    `;
+
+    article.querySelector("button").addEventListener("click", () => {
+      openProject(project);
+    });
+    projectGrid.appendChild(article);
+  });
+}
+
+function openProject(project) {
+  projectDialogContent.innerHTML = `
+    <div class="project-dialog__hero">
+      <span class="section-index">${project.index} / CASE STUDY</span>
+      <h2>${project.title}</h2>
+      <p>${project.subtitle}</p>
+    </div>
+    <div class="project-dialog__grid">
+      <section>
+        <span>项目概述</span>
+        <p>${project.details}</p>
+      </section>
+      <section>
+        <span>我的参与</span>
+        <p>${project.contribution}</p>
+      </section>
+      <section>
+        <span>当前结果</span>
+        <p>${project.result}</p>
+      </section>
+      <section>
+        <span>技术标签</span>
+        <div class="project-dialog__tags">
+          ${project.tags.map((tag) => `<span>${tag}</span>`).join("")}
+        </div>
+      </section>
+    </div>
+  `;
+  projectDialog.showModal();
+}
+
+renderProjects();
+
+emptyProject.hidden = data.projects.length > 0;
+
+document.querySelectorAll(".dialog-close").forEach((button) => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+
+[projectDialog, document.querySelector("#disclosure-dialog")].forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+});
+
+document.querySelector("[data-open-disclosure]").addEventListener("click", () => {
+  document.querySelector("#disclosure-dialog").showModal();
+});
+
+// Resume Q&A uses only supplied resume facts; it is an explainable local demo, not an AI service.
+const resumeAnswers = {
+  summary: "张译丹就读于浙江工业大学国际经济与贸易专业，关注数字贸易、跨境电商与人工智能应用。她参与县域实体零售调研、数字贸易竞赛和校园社团实践，正在把专业学习与数字产品体验结合。",
+  trade: "相关经历包括：参与县域实体零售数字化调研；参与“世界义乌 AI”等创新项目的方案梳理与展示；获得全国大学生数字贸易大赛二等奖。这里仅概述材料中明确提供的内容。",
+  team: "材料提到她参与竞赛资料整理、方案设计与团队协作；在精弘网络参与校园论坛工作；在 SSDC 参与校资助实践及活动组织，并曾主持冬季物资捐赠活动。",
+  role: "可迁移优势包括国际贸易专业背景、数字贸易竞赛经历、县域零售调研，以及资料整理、报告撰写和汇报展示经验。匹配结论基于简历关键词，不代表岗位录用评估。",
+};
+const answerPanel = document.querySelector("#lab-answer");
+function showAnswer(title, body) {
+  answerPanel.replaceChildren();
+  const label = document.createElement("span");
+  const paragraph = document.createElement("p");
+  label.textContent = title;
+  paragraph.textContent = body;
+  answerPanel.append(label, paragraph);
+}
+document.querySelector("#ask-resume").addEventListener("click", () => {
+  const question = document.querySelector("#resume-question");
+  showAnswer("简历助手 · 本地演示", resumeAnswers[question.value]);
+});
+document.querySelector("#match-role").addEventListener("click", () => {
+  const role = document.querySelector("#role-input").value.trim();
+  if (!role) {
+    showAnswer("还差一个岗位关键词", "例如输入“数字贸易”或“AI 产品运营”，我会展示简历中能对应上的经历。");
+    return;
+  }
+  const facts = [
+    ["数字贸易|跨境|贸易", "国际经济与贸易专业、数字贸易大赛二等奖、世界义乌 AI 项目实践"],
+    ["ai|人工智能|产品", "关注人工智能与贸易融合应用，参与 AI 项目方案梳理与展示"],
+    ["运营|调研|用户|市场", "县域实体零售调研、校园论坛实践、资料整理与报告撰写"],
+    ["数据|分析|研究", "接触统计学和数理经济学，具备基础数据整理与调研报告经验"],
+    ["组织|项目|协作", "竞赛团队协作、社团实践和资助活动组织经历"],
+  ];
+  const matched = facts.filter(([keywords]) => new RegExp(keywords, "i").test(role));
+  showAnswer("岗位关键词匹配 · 规则演示", matched.length
+    ? `目标岗位：${role}。可对应的简历依据：${matched.map((item) => item[1]).join("；")}。建议补充具体职责、成果和证明材料。`
+    : `目标岗位：${role}。现有简历关键词未找到明确匹配项；这不代表能力不足，建议补充该岗位相关课程、项目或技能证据。`);
+});
+
+// Camera is requested only after explicit opt-in. MediaPipe is loaded on demand.
+const gestureButton = document.querySelector("#gesture-toggle");
+const gestureStatus = document.querySelector("#gesture-status");
+let gestureStream = null;
+let gestureDetector = null;
+let gestureRaf = 0;
+let gestureCooldown = 0;
+let lastGestureX = null;
+let lastGestureTime = 0;
+let gestureVideo = null;
+let selectedExperienceIndex = -1;
+const experienceCards = [...document.querySelectorAll(".experience-card")];
+experienceCards.forEach((card, index) => {
+  card.tabIndex = 0;
+  card.setAttribute("role", "button");
+  card.setAttribute("aria-label", `定位到第 ${index + 1} 段经历：${card.querySelector("h3")?.textContent || "经历"}`);
+  card.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectExperience(index);
+    }
+  });
+});
+function selectExperience(index) {
+  const card = experienceCards[index];
+  if (!card) return;
+  selectedExperienceIndex = index;
+  card.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+  card.classList.add("gesture-highlight");
+  setTimeout(() => card.classList.remove("gesture-highlight"), 1100);
+}
+async function stopGestureMode(message = "手势已关闭") {
+  cancelAnimationFrame(gestureRaf);
+  if (gestureStream) gestureStream.getTracks().forEach((track) => track.stop());
+  gestureStream = null;
+  gestureDetector?.close();
+  gestureDetector = null;
+  gestureVideo?.remove();
+  gestureVideo = null;
+  gestureButton.setAttribute("aria-pressed", "false");
+  gestureButton.textContent = "开启手势模式";
+  gestureStatus.textContent = message;
+}
+gestureButton.addEventListener("click", async () => {
+  if (gestureStream) return stopGestureMode();
+  if (!navigator.mediaDevices?.getUserMedia) {
+    gestureStatus.textContent = "当前环境无法访问摄像头；仍可用下方按钮或键盘浏览经历。";
+    return;
+  }
+  gestureButton.disabled = true;
+  gestureStatus.textContent = "正在加载手势识别…";
+  try {
+    const vision = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/+esm");
+    const files = await vision.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm");
+    gestureDetector = await vision.HandLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate: "GPU" },
+      runningMode: "VIDEO", numHands: 1,
+    });
+    gestureStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 320, height: 240 }, audio: false });
+    gestureVideo = document.createElement("video");
+    gestureVideo.className = "gesture-preview";
+    gestureVideo.autoplay = true;
+    gestureVideo.muted = true;
+    gestureVideo.playsInline = true;
+    gestureVideo.srcObject = gestureStream;
+    document.body.append(gestureVideo);
+    await gestureVideo.play();
+    gestureButton.setAttribute("aria-pressed", "true");
+    gestureButton.textContent = "关闭手势模式";
+    gestureStatus.textContent = "摄像头已开启：张开手掌，向左/右移动切换经历。";
+    const detect = () => {
+      if (!gestureDetector || !gestureVideo || gestureVideo.readyState < 2) return (gestureRaf = requestAnimationFrame(detect));
+      const now = performance.now();
+      const result = gestureDetector.detectForVideo(gestureVideo, now);
+      const hand = result.landmarks?.[0];
+      if (hand) {
+        const openPalm = [8, 12, 16, 20].every((tip, i) => hand[tip].y < hand[[6, 10, 14, 18][i]].y);
+        if (openPalm && now > gestureCooldown) {
+          const x = hand[9].x;
+          if (lastGestureX !== null && now - lastGestureTime > 180 && Math.abs(x - lastGestureX) > 0.1) {
+            const base = selectedExperienceIndex >= 0 ? selectedExperienceIndex : 0;
+            selectExperience((base + (x < lastGestureX ? 1 : -1) + experienceCards.length) % experienceCards.length);
+            gestureCooldown = now + 1000;
+            gestureStatus.textContent = "已切换经历。张开手掌左右移动可继续切换。";
+          }
+          lastGestureX = x;
+          lastGestureTime = now;
+        }
+      }
+      gestureRaf = requestAnimationFrame(detect);
+    };
+    detect();
+  } catch (error) {
+    await stopGestureMode(error.name === "NotAllowedError" ? "摄像头权限未授予，手势未开启。" : "手势组件或摄像头不可用；请使用常规导航浏览。");
+  } finally {
+    gestureButton.disabled = false;
+  }
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && gestureStream) stopGestureMode("页面切到后台，摄像头已关闭。");
+});
+
+const menuToggle = document.querySelector("#menu-toggle");
+const mobileMenu = document.querySelector("#mobile-menu");
+
+function closeMenu() {
+  menuToggle.setAttribute("aria-expanded", "false");
+  mobileMenu.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("menu-open");
+}
+
+menuToggle.addEventListener("click", () => {
+  const nextOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+  menuToggle.setAttribute("aria-expanded", String(nextOpen));
+  mobileMenu.setAttribute("aria-hidden", String(!nextOpen));
+  document.body.classList.toggle("menu-open", nextOpen);
+});
+
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+
+const themeToggle = document.querySelector("#theme-toggle");
+const savedTheme = localStorage.getItem("portfolio-theme");
+document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "light" : "dark";
+  localStorage.setItem("portfolio-theme", isDark ? "light" : "dark");
+});
+
+const revealElements = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 },
+  );
+  revealElements.forEach((element) => revealObserver.observe(element));
+} else {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+}
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll(".desktop-nav a");
+if ("IntersectionObserver" in window) {
+  const navObserver = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === `#${visible.target.id}`);
+      });
+    },
+    { threshold: [0.2, 0.5, 0.75] },
+  );
+  sections.forEach((section) => navObserver.observe(section));
+}
+
+if (prefersFinePointer && !prefersReducedMotion) {
+  const dot = document.querySelector(".cursor--dot");
+  const ring = document.querySelector(".cursor--ring");
+  let mouseX = -100;
+  let mouseY = -100;
+  let ringX = -100;
+  let ringY = -100;
+
+  window.addEventListener("pointermove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    dot.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  document.querySelectorAll("a, button, .project-card").forEach((element) => {
+    element.addEventListener("pointerenter", () => ring.classList.add("is-hovering"));
+    element.addEventListener("pointerleave", () => ring.classList.remove("is-hovering"));
+  });
+}
+
+document.querySelectorAll(".project-card").forEach((card) => {
+  card.addEventListener("pointermove", (event) => {
+    if (prefersReducedMotion) return;
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    card.style.setProperty("--rotate-x", `${y * -2.8}deg`);
+    card.style.setProperty("--rotate-y", `${x * 2.8}deg`);
+    card.style.setProperty("--glow-x", `${(x + 0.5) * 100}%`);
+    card.style.setProperty("--glow-y", `${(y + 0.5) * 100}%`);
+  });
+
+  card.addEventListener("pointerleave", () => {
+    card.style.setProperty("--rotate-x", "0deg");
+    card.style.setProperty("--rotate-y", "0deg");
+  });
+});
+
+const heroVisual = document.querySelector(".hero__visual");
+const heroCard = document.querySelector(".hero-card");
+if (heroVisual && heroCard && prefersFinePointer && !prefersReducedMotion) {
+  heroVisual.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    const bounds = heroVisual.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    heroCard.style.animation = "none";
+    heroCard.style.transform = `rotateX(${y * -13}deg) rotateY(${x * 16}deg) translateY(-8px)`;
+    heroVisual.style.setProperty("--pointer-x", `${(x + 0.5) * 100}%`);
+    heroVisual.style.setProperty("--pointer-y", `${(y + 0.5) * 100}%`);
+  });
+  heroVisual.addEventListener("pointerleave", () => {
+    heroCard.style.transform = "";
+    heroCard.style.animation = "";
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeMenu();
+  }
+});
+
