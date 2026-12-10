@@ -2,6 +2,64 @@ const data = window.PORTFOLIO_DATA;
 const prefersFinePointer = window.matchMedia("(pointer: fine)").matches;
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const printResumeButton = document.querySelector("#print-resume");
+printResumeButton?.addEventListener("click", () => window.print());
+
+const evidenceMap = document.querySelector("#evidence-map-result");
+const evidenceStories = {
+  research: {
+    eyebrow: "RESEARCH & ANALYSIS",
+    title: "研究与分析",
+    items: [
+      ["课程研究", "AI赋能产品贸易研究", "资料梳理 · 数据口径比较 · 图表结构", "#experience-research"],
+      ["实践调研", "县域实体零售数字化调研", "场景观察 · 用户需求 · 转型路径", "#experience-retail"],
+    ],
+  },
+  trade: {
+    eyebrow: "TRADE & FINANCE",
+    title: "贸易理解",
+    items: [
+      ["竞赛成果", "全国大学生数字贸易大赛", "全国二等奖 · 数字贸易方向", "#experience-awards"],
+      ["校园荣誉", "校级「运河杯」", "三等奖 · 持续深化数字贸易认知", "#experience-awards"],
+    ],
+  },
+  collaboration: {
+    eyebrow: "TEAM & COMMUNITY",
+    title: "组织协作",
+    items: [
+      ["社团管理", "校级 A 类社团部门负责人", "统筹社团事务 · 协调团队分工", "#experience-forum"],
+      ["校园参与", "校园论坛与资助实践活动", "参与论坛实践 · 活动组织与志愿服务", "#experience-aid"],
+    ],
+  },
+  product: {
+    eyebrow: "PRODUCT & INTERACTION",
+    title: "产品表达",
+    items: [
+      ["个人作品 · 开发中", "张译丹个人简历探索站", "响应式页面 · 粒子互动 · 本地关键词匹配原型", "#case-study"],
+      ["交互实验", "可选手势浏览经历", "访客主动开启摄像头 · 也支持触屏与键盘", "#case-study"],
+    ],
+  },
+};
+document.querySelectorAll("[data-evidence-skill]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const story = evidenceStories[button.dataset.evidenceSkill];
+    if (!story || !evidenceMap) return;
+    document.querySelectorAll("[data-evidence-skill]").forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    evidenceMap.innerHTML = `
+      <span class="evidence-map__eyebrow">${story.eyebrow}</span>
+      <h3>${story.title}</h3>
+      <div class="evidence-map__items">${story.items.map(([label, title, detail, href]) => `
+        <a href="${href}"><span>${label}</span><strong>${title}</strong><i>${detail}</i></a>
+      `).join("")}</div>
+      <p class="evidence-map__note">每项能力都对应页面中的经历或作品，点击卡片可直接查看。</p>
+    `;
+  });
+});
+
 // Ambient blue/pink particle field. Reduced motion gets a still field.
 const particleCanvas = document.querySelector("#particle-field");
 const particleContext = particleCanvas?.getContext("2d");
@@ -602,4 +660,3 @@ document.addEventListener("keydown", (event) => {
     closeMenu();
   }
 });
-
