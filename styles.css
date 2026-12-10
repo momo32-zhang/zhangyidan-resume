@@ -2016,7 +2016,9 @@ input, select, button { max-width: 100%; }
 
 @media print {
   @page { size: A4; margin: 9mm; }
-  html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #17213f !important; }
+  html, body { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; background-image: none !important; color: #17213f !important; }
+  body::before { display: none !important; content: none !important; background: none !important; }
+  #particle-field { display: none !important; }
   body { overflow: visible !important; font: 8.4pt/1.35 "Microsoft YaHei", "PingFang SC", Arial, sans-serif !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body > *:not(main), main > *:not(#resume-print) { display: none !important; }
   main { display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
