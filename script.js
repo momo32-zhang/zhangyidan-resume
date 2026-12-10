@@ -269,10 +269,11 @@ let gestureStream = null;
 let gestureDetector = null;
 let gestureRaf = 0;
 let gestureCooldown = 0;
-let lastGestureX = null;
+let lastGestureY = null;
 let lastGestureTime = 0;
 let gestureVideo = null;
 let gestureMode = "off";
+let lastVisionFrameAt = 0;
 let selectedExperienceIndex = -1;
 const experienceCards = [...document.querySelectorAll(".experience-card")];
 experienceCards.forEach((card, index) => {
@@ -303,7 +304,7 @@ async function stopGestureMode(message = "手势已关闭") {
   gestureVideo?.remove();
   gestureVideo = null;
   gestureMode = "off";
-  lastGestureX = null;
+  lastGestureY = null;
   gestureButton.setAttribute("aria-pressed", "false");
   gestureButton.textContent = "开启手势模式";
   gestureStatus.textContent = message;
@@ -354,7 +355,7 @@ function runMotionSwipeFallback() {
   let previousCenter = null;
   let nextSampleAt = 0;
   gestureMode = "motion";
-  gestureStatus.textContent = "摄像头已开启：手势模型暂不可用，已切换为挥手控制。请在镜头内向左或向右挥手。";
+  gestureStatus.textContent = "摄像头已开启：手势模型暂不可用，已切换为挥手控制。请在镜头内向上或向下挥手。";
   const detectMotion = (now) => {
     if (!gestureStream || !gestureVideo) return;
     if (now >= nextSampleAt && gestureVideo.readyState >= 2) {
@@ -363,21 +364,21 @@ function runMotionSwipeFallback() {
       const frame = context.getImageData(0, 0, sample.width, sample.height).data;
       if (previous) {
         let count = 0;
-        let weightedX = 0;
+        let weightedY = 0;
         for (let y = 5; y < 43; y += 1) for (let x = 5; x < 59; x += 1) {
           const offset = (y * sample.width + x) * 4;
           const current = frame[offset] * 0.299 + frame[offset + 1] * 0.587 + frame[offset + 2] * 0.114;
           const before = previous[offset] * 0.299 + previous[offset + 1] * 0.587 + previous[offset + 2] * 0.114;
-          if (Math.abs(current - before) > 30) { count += 1; weightedX += x; }
+          if (Math.abs(current - before) > 30) { count += 1; weightedY += y; }
         }
         if (count > 24) {
-          const center = weightedX / count;
-          if (previousCenter !== null && now > gestureCooldown && Math.abs(center - previousCenter) > 7) {
+          const center = weightedY / count;
+          if (previousCenter !== null && now > gestureCooldown && Math.abs(center - previousCenter) > 6) {
             const base = selectedExperienceIndex >= 0 ? selectedExperienceIndex : 0;
             const direction = center < previousCenter ? 1 : -1;
             selectExperience((base + direction + experienceCards.length) % experienceCards.length);
             gestureCooldown = now + 1200;
-            gestureStatus.textContent = "已切换经历。请在镜头内向左或向右挥手继续切换。";
+            gestureStatus.textContent = "已切换经历。请在镜头内向上或向下挥手继续切换。";
             previousCenter = null;
           } else previousCenter = center;
         }
@@ -420,7 +421,7 @@ gestureButton.addEventListener("click", async () => {
     try {
       gestureDetector = await Promise.race([
         detectorPromise,
-        new Promise((_, reject) => { detectorTimeout = setTimeout(() => reject(new Error("timeout")), 12000); }),
+        new Promise((_, reject) => { detectorTimeout = setTimeout(() => reject(new Error("timeout")), 5000); }),
       ]);
       clearTimeout(detectorTimeout);
     } catch {
@@ -431,22 +432,24 @@ gestureButton.addEventListener("click", async () => {
     }
 
     gestureMode = "hand";
-    gestureStatus.textContent = "摄像头已开启：张开手掌，向左/右移动切换经历。";
+    gestureStatus.textContent = "摄像头已开启：张开手掌，上下移动切换经历。";
     const detect = () => {
       if (!gestureDetector || !gestureVideo || gestureVideo.readyState < 2) return (gestureRaf = requestAnimationFrame(detect));
       const now = performance.now();
+      if (now - lastVisionFrameAt < 100) return (gestureRaf = requestAnimationFrame(detect));
+      lastVisionFrameAt = now;
       const hand = gestureDetector.detectForVideo(gestureVideo, now).landmarks?.[0];
       if (hand) {
         const openPalm = [8, 12, 16, 20].every((tip, i) => hand[tip].y < hand[[6, 10, 14, 18][i]].y);
         if (openPalm && now > gestureCooldown) {
-          const x = hand[9].x;
-          if (lastGestureX !== null && now - lastGestureTime > 180 && Math.abs(x - lastGestureX) > 0.1) {
+          const y = hand[9].y;
+          if (lastGestureY !== null && now - lastGestureTime > 180 && Math.abs(y - lastGestureY) > 0.075) {
             const base = selectedExperienceIndex >= 0 ? selectedExperienceIndex : 0;
-            selectExperience((base + (x < lastGestureX ? 1 : -1) + experienceCards.length) % experienceCards.length);
+            selectExperience((base + (y < lastGestureY ? 1 : -1) + experienceCards.length) % experienceCards.length);
             gestureCooldown = now + 1000;
-            gestureStatus.textContent = "已切换经历。张开手掌左右移动可继续切换。";
+            gestureStatus.textContent = "已切换经历。张开手掌上下移动可继续切换。";
           }
-          lastGestureX = x;
+          lastGestureY = y;
           lastGestureTime = now;
         }
       }
