@@ -20,14 +20,14 @@ const evidenceStories = {
     title: "贸易理解",
     items: [
       ["竞赛成果", "全国大学生数字贸易大赛", "全国二等奖 · 数字贸易方向", "#experience-awards"],
-      ["校园荣誉", "校级「运河杯」", "三等奖 · 持续深化数字贸易认知", "#experience-awards"],
+      ["校园荣誉", "校级「运河杯」", "二等奖 · 项目策划与汇报展示", "#experience-awards"],
     ],
   },
   collaboration: {
     eyebrow: "TEAM & COMMUNITY",
     title: "组织协作",
     items: [
-      ["社团管理", "校级 A 类社团部门负责人", "统筹社团事务 · 协调团队分工", "#experience-forum"],
+      ["社团实践", "精弘网络与 SSDC", "参与校园论坛、资助实践与团队协作", "#experience-forum"],
       ["校园参与", "校园论坛与资助实践活动", "参与论坛实践 · 活动组织与志愿服务", "#experience-aid"],
     ],
   },
@@ -349,7 +349,7 @@ function selectExperience(index) {
   const card = experienceCards[index];
   if (!card) return;
   selectedExperienceIndex = index;
-  card.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
+  card.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
   card.classList.add("gesture-highlight");
   setTimeout(() => card.classList.remove("gesture-highlight"), 1100);
 }
@@ -499,16 +499,24 @@ gestureButton.addEventListener("click", async () => {
       const hand = gestureDetector.detectForVideo(gestureVideo, now).landmarks?.[0];
       if (hand) {
         const openPalm = [8, 12, 16, 20].every((tip, i) => hand[tip].y < hand[[6, 10, 14, 18][i]].y);
-        if (openPalm && now > gestureCooldown) {
+        if (openPalm) {
           const y = hand[9].y;
-          if (lastGestureY !== null && now - lastGestureTime > 180 && Math.abs(y - lastGestureY) > 0.075) {
+          if (lastGestureY === null) {
+            lastGestureY = y;
+            lastGestureTime = now;
+          } else if (now > gestureCooldown && now - lastGestureTime > 220 && Math.abs(y - lastGestureY) > 0.13) {
             const base = selectedExperienceIndex >= 0 ? selectedExperienceIndex : 0;
             selectExperience((base + (y < lastGestureY ? 1 : -1) + experienceCards.length) % experienceCards.length);
-            gestureCooldown = now + 1000;
+            gestureCooldown = now + 900;
             gestureStatus.textContent = "已切换经历。张开手掌上下移动可继续切换。";
+            lastGestureY = null;
+            lastGestureTime = now;
+          } else if (now - lastGestureTime > 1500) {
+            lastGestureY = y;
+            lastGestureTime = now;
           }
-          lastGestureY = y;
-          lastGestureTime = now;
+        } else if (lastGestureY !== null && now - lastGestureTime > 1500) {
+          lastGestureY = null;
         }
       }
       gestureRaf = requestAnimationFrame(detect);
