@@ -9,7 +9,7 @@
     />
     <meta name="theme-color" content="#f3f8ff" />
     <title>张译丹 — 数字贸易与 AI 应用简历</title>
-    <link rel="stylesheet" href="./styles.css?v=mobile-layout-2" />
+    <link rel="stylesheet" href="./styles.css?v=resume-graph-2026-12" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -88,6 +88,9 @@
               认识张译丹
               <span aria-hidden="true">→</span>
             </a>
+            <button class="button button--resume" id="print-resume" type="button">
+              <span>打印一页简历</span><span aria-hidden="true">↗</span>
+            </button>
           </div>
         </div>
 
@@ -132,8 +135,8 @@
         <div class="case-grid">
           <article><span>01 / 问题</span><h3>经历不少，重点难被看见</h3><p>把国际贸易学习、数字化调研、校园实践和 AI 产品兴趣放在同一条清楚的叙事里。</p></article>
           <article><span>02 / 组织</span><h3>从材料到可浏览的故事</h3><p>以教育、实践、竞赛与志愿服务为主线，逐步补入职责、过程和可核实证据。</p></article>
-          <article><span>03 / 已实现</span><h3>响应式页面与轻交互</h3><p>现有站点包含主题切换、移动导航、滚动显现、经历浏览与首屏名片倾斜效果。</p></article>
-          <article><span>04 / 下一步</span><h3>本地简历问答与岗位分析</h3><p>当前先用公开简历材料做可解释的本地匹配演示；真实 AI 模型接入仍待配置服务端。</p></article>
+          <article><span>03 / 已实现</span><h3>简历信息可探索、可验证</h3><p>已有主题切换、粒子互动、移动导航、能力证据图谱、一页打印与基于简历材料的本地问答演示。</p></article>
+          <article><span>04 / 下一步</span><h3>接入可控的 AI 简历分析</h3><p>计划在服务端接入模型，提供岗位匹配与修改建议，并明确标出分析依据和隐私处理方式。</p></article>
         </div>
       </section>
 
@@ -194,32 +197,32 @@
         </div>
 
         <div class="experience-grid">
-          <article class="experience-card reveal">
+          <article class="experience-card reveal" id="experience-research">
             <div class="experience-card__meta">
               <span>01 / RESEARCH</span>
-              <span>课程研究 · 进行中</span>
+              <span>创新项目实践</span>
             </div>
-            <h3>AI 赋能产品贸易研究</h3>
+            <h3>“世界义乌 AI”创新项目</h3>
             <p>
-              以 AI 赋能产品为研究对象，参与课程研究中的资料梳理、
-              数据口径比较和图表结构设计，关注人工智能如何体现在国际贸易格局中。
+              围绕 AI 在市场运营、跨境沟通与出海服务中的应用，参与方案梳理与展示，
+              探索人工智能和国际贸易场景的结合方式。
             </p>
             <div class="experience-card__tags">
-              <span>AI Product</span>
-              <span>WTO / UN Comtrade</span>
-              <span>Data Storytelling</span>
+              <span>AI × Trade</span>
+              <span>Cross-border Service</span>
+              <span>方案梳理与展示</span>
             </div>
           </article>
 
-          <article class="experience-card reveal">
+          <article class="experience-card reveal" id="experience-retail">
             <div class="experience-card__meta">
               <span>02 / FIELD RESEARCH</span>
               <span>实践调研</span>
             </div>
             <h3>县域实体零售数字化调研</h3>
             <p>
-              参与县域实体零售数字化相关调研，从线下零售场景、
-              用户需求和转型路径出发，理解业务问题如何转化为产品与数据需求。
+              通过门店实地观察、平台信息与微信社群观察、政策资料查阅和报告撰写，
+              了解县域零售的数字化经营与消费场景。
             </p>
             <div class="experience-card__tags">
               <span>User Insight</span>
@@ -228,12 +231,12 @@
             </div>
           </article>
 
-          <article class="experience-card reveal">
+          <article class="experience-card reveal" id="experience-aid">
             <div class="experience-card__meta">
               <span>03 / CAMPUS SERVICE</span>
               <span>SSDC</span>
             </div>
-            <h3>资助实践与活动主持</h3>
+            <h3>SSDC 资助实践与活动主持</h3>
             <p>
               参与校资助实践相关事务与活动组织，
               曾主持企业为家庭经济困难学生捐赠过冬物资的活动。
@@ -245,12 +248,12 @@
             </div>
           </article>
 
-          <article class="experience-card reveal">
+          <article class="experience-card reveal" id="experience-forum">
             <div class="experience-card__meta">
               <span>04 / CAMPUS COMMUNITY</span>
               <span>精弘网络</span>
             </div>
-            <h3>校园论坛实践</h3>
+            <h3>精弘网络 · 校园论坛实践</h3>
             <p>
               参与校园论坛相关工作，接触学生社区的内容与用户场景，
               积累对信息组织、沟通协作和校园产品需求的理解。
@@ -266,9 +269,14 @@
         <div class="volunteer-strip reveal">
           <span>VOLUNTEER EXPERIENCE</span>
           <p>
-            RoboCup 机器人世界杯 · 浙江省人民医院 · 竹峰轻云支教 ·
-            半山青少年志愿服务
+            RoboCup 机器人世界杯 · 省人民医院志愿服务 · 竹峰轻云支教 ·
+            半山青少年 · 健行台分西湖银行志愿服务
           </p>
+        </div>
+        <div class="achievement-ribbon reveal" id="experience-awards" aria-label="竞赛与荣誉">
+          <span class="achievement-ribbon__label">AWARDS / HONORS</span>
+          <div><i aria-hidden="true">02</i><p><strong>全国大学生数字贸易大赛</strong><span>全国二等奖</span></p></div>
+          <div><i aria-hidden="true">02</i><p><strong>校级「运河杯」</strong><span>二等奖</span></p></div>
         </div>
       </section>
 
@@ -344,9 +352,42 @@
           </article>
         </div>
 
+        <div class="toolbelt reveal" aria-label="贸易与数据工具">
+          <div class="toolbelt__intro"><span>TRADE &amp; DATA TOOLKIT</span><strong>专业能力与数据工具</strong></div>
+          <div class="toolbelt__groups">
+            <div><span>数据处理</span><p><b>Excel</b><b>Python 基础</b><b>R</b><b>SQL</b><b>Stata 基础</b></p></div>
+            <div><span>专业与表达</span><p><b>Wind</b><b>Bloomberg</b><b>Word / PPT</b><b>CET-6</b></p></div>
+            <div><span>关注方向</span><p><b>数字贸易</b><b>跨境电商</b><b>AI × Trade</b></p></div>
+          </div>
+        </div>
+
         <div class="process-strip reveal">
           <span>观察</span><i></i><span>构图</span><i></i><span>动起来</span>
           <i></i><span>写进浏览器</span><i></i><span>验证</span>
+        </div>
+      </section>
+
+      <section class="evidence-map section-shell" id="evidence-map" aria-labelledby="evidence-map-title">
+        <div class="section-heading section-heading--stacked">
+          <div><span class="section-index">04 / EVIDENCE GRAPH</span><h2 id="evidence-map-title">能力要有证据</h2></div>
+          <p>点选一项能力，看看它如何对应到具体经历。把技能从标签变成可追溯的故事。</p>
+        </div>
+        <div class="evidence-map__layout">
+          <div class="evidence-map__skills" role="group" aria-label="选择要查看的能力">
+            <button type="button" class="evidence-skill is-active" data-evidence-skill="research" aria-pressed="true"><span>01</span>研究与分析</button>
+            <button type="button" class="evidence-skill" data-evidence-skill="trade" aria-pressed="false"><span>02</span>贸易理解</button>
+            <button type="button" class="evidence-skill" data-evidence-skill="collaboration" aria-pressed="false"><span>03</span>组织协作</button>
+            <button type="button" class="evidence-skill" data-evidence-skill="product" aria-pressed="false"><span>04</span>产品表达</button>
+          </div>
+          <div class="evidence-map__result" id="evidence-map-result" aria-live="polite">
+            <span class="evidence-map__eyebrow">RESEARCH &amp; ANALYSIS</span>
+            <h3>研究与分析</h3>
+            <div class="evidence-map__items">
+              <a href="#experience-research"><span>创新项目</span><strong>“世界义乌 AI”</strong><i>市场运营 · 跨境沟通 · 出海服务</i></a>
+              <a href="#experience-retail"><span>实践调研</span><strong>县域实体零售数字化调研</strong><i>门店观察 · 平台信息 · 政策资料与报告</i></a>
+            </div>
+            <p class="evidence-map__note">每项能力都对应页面中提供的经历或成果材料，点击卡片可直接查看。</p>
+          </div>
         </div>
       </section>
 
@@ -375,6 +416,10 @@
             我希望从真实需求出发，与产品、算法和设计协作，
             把 AI 能力做成清楚、可靠、愿意被使用的界面。
           </p>
+          <p class="reveal">
+            在校期间参与精弘网络与 SSDC 社团实践、社会调研和志愿服务，
+            持续将专业学习与实际问题结合。
+          </p>
 
           <div class="about__facts reveal">
             <div>
@@ -391,6 +436,26 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section class="resume-print" id="resume-print" aria-label="张译丹一页简历">
+        <header class="resume-print__header">
+          <div><p>PERSONAL RESUME · 2026</p><h1>张译丹</h1><strong>国际经济与贸易 · 数字贸易与 AI 应用</strong></div>
+          <div class="resume-print__contact">浙江工业大学<br />本科在读 · 2024—2028</div>
+        </header>
+        <div class="resume-print__columns">
+          <div>
+            <section><h2>教育背景</h2><p><strong>浙江工业大学</strong><span>国际经济与贸易 · 本科</span></p><p>GPA 3.2 / 4.0 · 综合测评 B 级</p></section>
+            <section><h2>实践与项目</h2><article><h3>“世界义乌 AI”创新项目</h3><p>围绕 AI 在市场运营、跨境沟通与出海服务中的应用，参与方案梳理与展示。</p></article><article><h3>县域实体零售数字化调研</h3><p>通过门店观察、平台信息与微信社群观察、政策资料查阅和报告撰写了解县域消费与数字经营。</p></article><article><h3>简历探索站 · 个人作品 / 开发中</h3><p>已实现交互粒子、能力证据图谱、本地关键词匹配演示与一页打印；手势为访客主动开启的实验交互，生成式 AI 接入待后续配置。</p></article></section>
+            <section><h2>校园实践</h2><p>参与校级 A 类社团精弘网络与 SSDC · 校园论坛 · 资助活动组织与主持 · 志愿服务</p></section>
+          </div>
+          <div>
+            <section><h2>竞赛与荣誉</h2><ul><li>全国大学生数字贸易大赛二等奖</li><li>校级“运河杯”二等奖</li></ul></section>
+            <section><h2>专业技能</h2><p>Excel · Python（基础）· R · SQL · Stata（基础）<br />Wind · Bloomberg · Word / PowerPoint · CET-6<br />Photoshop · Illustrator · After Effects</p></section>
+            <section><h2>个人方向</h2><p>关注数字贸易、跨境电商与人工智能融合应用，愿意将专业学习、社会调研和项目实践结合起来。</p></section>
+          </div>
+        </div>
+        <footer><span>张译丹 · 个人简历探索站</span><span>联系信息请通过本人另行获取</span></footer>
       </section>
 
       <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
@@ -441,8 +506,7 @@
     </dialog>
 
     <script src="./profile.js"></script>
-    <script src="./script.js?v=gesture-fallback-1"></script>
+    <script src="./script.js?v=resume-graph-2026-12"></script>
   </body>
 </html>
-
 
