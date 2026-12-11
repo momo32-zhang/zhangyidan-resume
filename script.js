@@ -282,10 +282,10 @@ document.querySelector("[data-open-disclosure]").addEventListener("click", () =>
 
 // Resume Q&A uses only supplied resume facts; it is an explainable local demo, not an AI service.
 const resumeAnswers = {
-  summary: "张译丹就读于浙江工业大学国际经济与贸易专业，关注数字贸易、跨境电商与人工智能应用。她参与县域实体零售调研、数字贸易竞赛和校园社团实践，正在把专业学习与数字产品体验结合。",
+  summary: "张译丹关注数字贸易、跨境电商与人工智能应用。她参与县域实体零售调研、数字贸易竞赛和校园社团实践，正在把行业关注与数字产品体验结合。",
   trade: "相关经历包括：参与县域实体零售数字化调研；参与“世界义乌 AI”等创新项目的方案梳理与展示；获得全国大学生数字贸易大赛省级二等奖。这里仅概述材料中明确提供的内容。",
   team: "材料提到她参与竞赛资料整理、方案设计与团队协作；在精弘网络参与校园论坛工作；在 SSDC 参与校资助实践及活动组织，并曾主持冬季物资捐赠活动。",
-  role: "可迁移优势包括国际贸易专业背景、数字贸易竞赛经历、县域零售调研，以及资料整理、报告撰写和汇报展示经验。匹配结论基于简历关键词，不代表岗位录用评估。",
+  role: "可迁移优势包括数字贸易竞赛经历、县域零售调研，以及资料整理、报告撰写和汇报展示经验。匹配结论基于简历关键词，不代表岗位录用评估。",
 };
 const answerPanel = document.querySelector("#lab-answer");
 function showAnswer(title, body) {
@@ -300,23 +300,166 @@ document.querySelector("#ask-resume").addEventListener("click", () => {
   const question = document.querySelector("#resume-question");
   showAnswer("简历助手 · 本地演示", resumeAnswers[question.value]);
 });
-document.querySelector("#match-role").addEventListener("click", () => {
-  const role = document.querySelector("#role-input").value.trim();
-  if (!role) {
-    showAnswer("还差一个岗位关键词", "例如输入“数字贸易”或“AI 产品运营”，我会展示简历中能对应上的经历。");
+// Local, explainable job-description scan. It reports evidence coverage, never a hiring score.
+const matchResults = document.querySelector("#match-results");
+const roleInput = document.querySelector("#role-input");
+const matchDimensions = [
+  { label: "数字贸易", terms: /数字贸易|跨境|贸易|国际经济|进出口|外贸|电商/i, title: "竞赛与贸易实践", evidence: "数字贸易大赛省二等奖；参与贸易场景调研与项目实践", href: "#experience-awards" },
+  { label: "AI 产品", terms: /人工智能|\bai\b|智能产品|产品运营|产品经理/i, title: "AI 项目实践", evidence: "参与「世界义乌 AI」项目方案梳理与展示", href: "#experience-research" },
+  { label: "研究与数据", terms: /研究|数据|分析|调研|市场|商业/i, title: "调研与分析", evidence: "县域实体零售调研、资料整理与报告撰写", href: "#experience-retail" },
+  { label: "团队协作", terms: /协作|团队|组织|沟通|活动|项目管理|协调/i, title: "校园实践", evidence: "竞赛团队协作、校园论坛与资助活动组织", href: "#experience-forum" },
+];
+function renderMatchResults(role) {
+  matchResults.replaceChildren();
+  const eyebrow = document.createElement("span");
+  eyebrow.className = "match-results__eyebrow";
+  eyebrow.textContent = "MATCH PREVIEW · 本地规则演示";
+  matchResults.append(eyebrow);
+  const relevant = matchDimensions.filter((item) => item.terms.test(role));
+  if (!relevant.length) {
+    const note = document.createElement("p");
+    note.textContent = "暂未识别到简历已配置的方向关键词。可以试试“数字贸易、AI 产品运营、用户调研、项目协作”等词。";
+    matchResults.append(note);
     return;
   }
-  const facts = [
-    ["数字贸易|跨境|贸易", "国际经济与贸易专业、数字贸易大赛省级二等奖、世界义乌 AI 项目实践"],
-    ["ai|人工智能|产品", "关注人工智能与贸易融合应用，参与 AI 项目方案梳理与展示"],
-    ["运营|调研|用户|市场", "县域实体零售调研、校园论坛实践、资料整理与报告撰写"],
-    ["数据|分析|研究", "接触统计学和数理经济学，具备基础数据整理与调研报告经验"],
-    ["组织|项目|协作", "竞赛团队协作、社团实践和资助活动组织经历"],
-  ];
-  const matched = facts.filter(([keywords]) => new RegExp(keywords, "i").test(role));
-  showAnswer("岗位关键词匹配 · 规则演示", matched.length
-    ? `目标岗位：${role}。可对应的简历依据：${matched.map((item) => item[1]).join("；")}。建议补充具体职责、成果和证明材料。`
-    : `目标岗位：${role}。现有简历关键词未找到明确匹配项；这不代表能力不足，建议补充该岗位相关课程、项目或技能证据。`);
+  const summary = document.createElement("div");
+  summary.className = "match-results__summary";
+  const count = document.createElement("strong");
+  count.className = "match-results__count";
+  count.textContent = relevant.length + " 个方向";
+  count.setAttribute("aria-label", "识别到 " + relevant.length + " 个相关方向");
+  summary.append(count);
+  const summaryText = document.createElement("p");
+  summaryText.textContent = "识别到 " + relevant.length + " 个与现有简历材料相关的方向；展开卡片可查看对应依据。";
+  const cards = document.createElement("div");
+  cards.className = "match-results__cards";
+  relevant.forEach((item) => {
+    const link = document.createElement("a");
+    link.className = "match-result-card";
+    link.href = item.href;
+    const label = document.createElement("span");
+    label.textContent = "对应方向 · " + item.label;
+    const title = document.createElement("strong");
+    title.textContent = item.title;
+    const evidence = document.createElement("small");
+    evidence.textContent = item.evidence;
+    link.append(label, title, evidence);
+    cards.append(link);
+  });
+  matchResults.append(summary, summaryText, cards);
+}
+document.querySelectorAll("[data-role-sample]").forEach((button) => {
+  button.addEventListener("click", () => {
+    roleInput.value = button.dataset.roleSample;
+    roleInput.focus();
+  });
+});
+document.querySelector("#match-role").addEventListener("click", () => {
+  const role = roleInput.value.trim();
+  if (!role) {
+    roleInput.focus();
+    matchResults.replaceChildren();
+    const note = document.createElement("p");
+    note.textContent = "先粘贴岗位描述，或点击上方示例关键词。";
+    matchResults.append(note);
+    return;
+  }
+  renderMatchResults(role);
+});
+roleInput.addEventListener("keydown", (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === "Enter") document.querySelector("#match-role").click();
+});
+
+// Guided routes let visitors choose a short, role-focused path through the portfolio.
+const tourRoutes = {
+  quick: [
+    ["先看个人简介", "从数字贸易方向、当前关注和个人项目开始，快速了解张译丹。", "#about"],
+    ["浏览代表项目", "查看「世界义乌 AI」项目方案梳理与展示，以及个人简历探索站的交互设计。", "#case-study"],
+    ["了解竞赛成果", "数字贸易大赛为省级二等奖；这里也汇总了校园项目策划展示经历。", "#experience-awards"],
+  ],
+  trade: [
+    ["从贸易视角出发", "先了解数字贸易方向，再沿着相关项目和实践继续浏览。", "#about"],
+    ["看看县域调研", "了解县域实体零售数字化调研中的门店观察、平台信息与资料整理。", "#experience-retail"],
+    ["查看竞赛成果", "全国大学生数字贸易大赛获得省级二等奖，点击可定位到简历中的竞赛信息。", "#experience-awards"],
+  ],
+  ai: [
+    ["从真实场景进入", "先了解「世界义乌 AI」项目的方案梳理与展示，看看贸易场景如何引出产品问题。", "#experience-research"],
+    ["试用岗位关键词匹配", "粘贴岗位描述，查看现有简历事实能对应哪些方向；结果由本地规则生成。", "#resume-lab"],
+    ["沿能力证据继续看", "从研究分析、贸易理解、组织协作和产品表达，跳转到各自对应的经历。", "#evidence-map"],
+  ],
+};
+let activeTour = "quick";
+let activeTourIndex = 0;
+const tourModes = [...document.querySelectorAll("[data-tour-mode]")];
+function renderTour() {
+  const route = tourRoutes[activeTour];
+  const [title, detail, href] = route[activeTourIndex];
+  document.querySelector("#tour-step").textContent = "ROUTE " + String(activeTourIndex + 1).padStart(2, "0") + " / " + String(route.length).padStart(2, "0");
+  document.querySelector("#tour-title").textContent = title;
+  document.querySelector("#tour-detail").textContent = detail;
+  document.querySelector("#tour-link").href = href;
+  document.querySelector("#tour-count").textContent = (activeTourIndex + 1) + " / " + route.length;
+  const progress = document.querySelector("#tour-progress");
+  progress.setAttribute("aria-valuemax", String(route.length));
+  progress.setAttribute("aria-valuenow", String(activeTourIndex + 1));
+  progress.firstElementChild.style.width = ((activeTourIndex + 1) / route.length * 100) + "%";
+}
+tourModes.forEach((button) => {
+  button.addEventListener("click", () => {
+    activeTour = button.dataset.tourMode;
+    activeTourIndex = 0;
+    tourModes.forEach((mode) => {
+      const selected = mode === button;
+      mode.classList.toggle("is-active", selected);
+      mode.setAttribute("aria-pressed", String(selected));
+    });
+    renderTour();
+  });
+});
+document.querySelector("#tour-prev").addEventListener("click", () => {
+  activeTourIndex = (activeTourIndex - 1 + tourRoutes[activeTour].length) % tourRoutes[activeTour].length;
+  renderTour();
+});
+document.querySelector("#tour-next").addEventListener("click", () => {
+  activeTourIndex = (activeTourIndex + 1) % tourRoutes[activeTour].length;
+  renderTour();
+});
+
+// The constellation links portfolio themes to the actual evidence sections.
+const tradeNodes = {
+  study: ["贸易视角", "数字化与跨境应用", "关注贸易数字化与跨境应用，并通过调研和项目实践持续探索。", "#about"],
+  ai: ["AI × 贸易", "项目方案与展示", "参与「世界义乌 AI」项目的方案梳理与展示，探索 AI 与贸易场景的结合。", "#experience-research"],
+  research: ["县域调研", "实体零售数字化", "参与县域实体零售调研，整理门店观察、平台信息和政策资料。", "#experience-retail"],
+  award: ["竞赛成果", "数字贸易省二等奖", "全国大学生数字贸易大赛获得省级二等奖。", "#experience-awards"],
+  team: ["团队协作", "校园实践与组织", "通过竞赛协作、校园论坛与资助活动组织积累协作实践。", "#experience-forum"],
+};
+const tradeButtons = [...document.querySelectorAll("[data-trade-node]")];
+tradeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const [title, subtitle, detail, href] = tradeNodes[button.dataset.tradeNode];
+    tradeButtons.forEach((node) => {
+      const selected = node === button;
+      node.classList.toggle("is-active", selected);
+      node.setAttribute("aria-pressed", String(selected));
+    });
+    const panel = document.querySelector("#trade-detail");
+    panel.replaceChildren();
+    const eyebrow = document.createElement("span");
+    eyebrow.className = "trade-detail__eyebrow";
+    eyebrow.textContent = "SELECTED NODE / " + String(Object.keys(tradeNodes).indexOf(button.dataset.tradeNode) + 1).padStart(2, "0");
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const paragraph = document.createElement("p");
+    paragraph.textContent = detail;
+    const link = document.createElement("a");
+    link.href = href;
+    link.append(document.createTextNode("查看经历：" + subtitle + " "));
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "↗";
+    link.append(arrow);
+    panel.append(eyebrow, heading, paragraph, link);
+  });
 });
 
 // Camera starts only after explicit opt-in. MediaPipe loads on demand; when its CDN or
@@ -668,3 +811,4 @@ document.addEventListener("keydown", (event) => {
     closeMenu();
   }
 });
+
