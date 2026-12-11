@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="张译丹的个人简历探索站：国际经济与贸易、数字贸易实践与交互式简历体验。"
+      content="张译丹的个人简历探索站：数字贸易实践、人工智能应用与交互式简历体验。"
     />
     <meta name="theme-color" content="#f3f8ff" />
     <title>张译丹 — 数字贸易与 AI 应用简历</title>
-    <link rel="stylesheet" href="./styles.css?v=resume-print-fix-20261210" />
+    <link rel="stylesheet" href="./styles.css?v=interactive-lab-map-guide-20261211" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -76,7 +76,7 @@
             <span class="reveal hero-title-last">让经历形成连接</span>
           </h1>
           <p class="hero__intro reveal" data-bind="intro">
-            国际经济与贸易背景，加上 Photoshop、Illustrator、After Effects 的视觉表达，
+            数字贸易与人工智能应用经历，加上 Photoshop、Illustrator、After Effects 的视觉表达，
             正在把复杂需求变成清楚、好用的 AI 产品前端。
           </p>
           <div class="hero__actions reveal">
@@ -113,7 +113,7 @@
             </div>
             <div class="hero-card__bottom">
               <span data-bind="name">张译丹 / Daniel</span>
-              <span>2024 — 2028</span>
+              <span>TRADE · DATA · AI</span>
             </div>
           </div>
           <div class="floating-note floating-note--top">
@@ -127,6 +127,35 @@
         </div>
       </section>
 
+      <section class="visitor-guide section-shell" id="guide" aria-labelledby="guide-title">
+        <div class="section-heading section-heading--stacked">
+          <div><span class="section-index">00 / VISITOR ROUTES</span><h2 id="guide-title">从你关心的方向开始</h2></div>
+          <p>选一条浏览路线，快速跳到与岗位方向相关的经历和作品。</p>
+        </div>
+        <div class="tour-panel">
+          <div class="tour-modes" role="group" aria-label="选择访客导览路线">
+            <button class="tour-mode is-active" type="button" data-tour-mode="quick" aria-pressed="true">快速认识 <span>30 秒</span></button>
+            <button class="tour-mode" type="button" data-tour-mode="trade" aria-pressed="false">数字贸易 <span>经历路线</span></button>
+            <button class="tour-mode" type="button" data-tour-mode="ai" aria-pressed="false">AI 产品 <span>项目路线</span></button>
+          </div>
+          <div class="tour-card">
+            <div class="tour-card__copy">
+              <span class="tour-card__eyebrow" id="tour-step">ROUTE 01 / 03</span>
+              <h3 id="tour-title">先看个人简介</h3>
+              <p id="tour-detail">从数字贸易方向、当前关注和个人项目开始，快速了解张译丹。</p>
+              <a class="button button--primary tour-card__link" id="tour-link" href="#about">查看这部分 <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="tour-card__controls">
+              <button class="tour-arrow" id="tour-prev" type="button" aria-label="导览上一步">←</button>
+              <div class="tour-progress">
+                <div class="tour-progress__labels"><span>浏览进度</span><span id="tour-count">1 / 3</span></div>
+                <div class="tour-progress__track" id="tour-progress" role="progressbar" aria-label="当前路线进度" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1"><span></span></div>
+              </div>
+              <button class="tour-arrow" id="tour-next" type="button" aria-label="导览下一步">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="case-study section-shell" id="case-study" aria-labelledby="case-title">
         <div class="section-heading section-heading--stacked">
           <div><span class="section-index">01 / PERSONAL PROJECT</span><h2 id="case-title">简历网站<br />也是我的案例</h2></div>
@@ -134,15 +163,52 @@
         </div>
         <div class="case-grid">
           <article><span>01 / 问题</span><h3>经历不少，重点难被看见</h3><p>把国际贸易学习、数字化调研、校园实践和 AI 产品兴趣放在同一条清楚的叙事里。</p></article>
-          <article><span>02 / 组织</span><h3>从材料到可浏览的故事</h3><p>以教育、实践、竞赛与志愿服务为主线，逐步补入职责、过程和可核实证据。</p></article>
+          <article><span>02 / 组织</span><h3>从材料到可浏览的故事</h3><p>以实践、竞赛与志愿服务为主线，逐步补入职责、过程和可核实证据。</p></article>
           <article><span>03 / 已实现</span><h3>简历信息可探索、可验证</h3><p>已有主题切换、粒子互动、移动导航、能力证据图谱、一页打印与基于简历材料的本地问答演示。</p></article>
           <article><span>04 / 下一步</span><h3>接入可控的 AI 简历分析</h3><p>计划在服务端接入模型，提供岗位匹配与修改建议，并明确标出分析依据和隐私处理方式。</p></article>
         </div>
       </section>
 
       <section class="resume-lab section-shell" id="resume-lab" aria-labelledby="lab-title">
-        <div class="section-heading section-heading--stacked"><div><span class="section-index">02 / INTERACTIVE DEMO</span><h2 id="lab-title">问问简历</h2></div><p>无需上传文件。回答基于页面中的已提供资料，以规则匹配展示依据，不冒充生成式 AI。</p></div>
-        <div class="lab-panel"><label for="resume-question">选择一个问题</label><div class="lab-controls"><select id="resume-question"><option value="summary">用 30 秒介绍一下张译丹</option><option value="trade">她有哪些数字贸易相关经历？</option><option value="team">她的组织协作能力体现在哪？</option><option value="role">匹配 AI 产品/数字贸易岗位的优势是什么？</option></select><button class="button button--primary" id="ask-resume" type="button">生成回答 <span aria-hidden="true">→</span></button></div><div class="lab-answer" id="lab-answer" aria-live="polite"><span>简历助手 · 本地演示</span><p>选择问题后，这里会展示对应经历和匹配依据。</p></div><label class="role-label" for="role-input">或输入目标岗位关键词</label><div class="lab-controls"><input id="role-input" type="text" placeholder="例如：数字贸易、AI 产品运营" /><button class="text-link" id="match-role" type="button">分析匹配 →</button></div></div>
+        <div class="section-heading section-heading--stacked">
+          <div><span class="section-index">02 / INTERACTIVE DEMO</span><h2 id="lab-title">简历问答与岗位匹配</h2></div>
+          <p>问答和岗位匹配都在本地浏览器运行，只依据页面中提供的经历与关键词，不调用 AI，也不代表录用概率。</p>
+        </div>
+        <div class="lab-panel">
+          <label for="resume-question">选择一个问题</label>
+          <div class="lab-controls">
+            <select id="resume-question">
+              <option value="summary">用 30 秒介绍一下张译丹</option>
+              <option value="trade">她有哪些数字贸易相关经历？</option>
+              <option value="team">她的组织协作能力体现在哪？</option>
+              <option value="role">匹配 AI 产品/数字贸易岗位的优势是什么？</option>
+            </select>
+            <button class="button button--primary" id="ask-resume" type="button">生成回答 <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="lab-answer" id="lab-answer" aria-live="polite"><span>简历助手 · 本地演示</span><p>选择问题后，这里会展示对应经历和匹配依据。</p></div>
+          <div class="job-match">
+            <div class="job-match__heading">
+              <span class="job-match__eyebrow">LOCAL KEYWORD SCAN</span>
+              <h3>试试岗位描述匹配</h3>
+              <p>粘贴职位描述，看看哪些要求能在当前简历材料中找到对应依据。</p>
+            </div>
+            <label class="role-label" for="role-input">目标岗位描述或关键词</label>
+            <textarea class="job-match__input" id="role-input" rows="4" placeholder="例如：负责 AI 产品运营、用户调研和跨团队协作；关注数字贸易与跨境业务"></textarea>
+            <div class="job-match__bottom">
+              <div class="role-samples" role="group" aria-label="填入示例岗位关键词">
+                <button type="button" data-role-sample="数字贸易 跨境电商 市场研究">数字贸易方向</button>
+                <button type="button" data-role-sample="AI 产品运营 用户调研">AI 产品运营</button>
+                <button type="button" data-role-sample="商业分析 数据整理 项目协作">商业分析</button>
+              </div>
+              <button class="button button--primary" id="match-role" type="button">分析岗位匹配 <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="match-results" id="match-results" aria-live="polite" aria-atomic="true">
+              <span class="match-results__eyebrow">MATCH PREVIEW</span>
+              <p>填入岗位描述后，会列出识别到的方向和简历中的对应材料。</p>
+            </div>
+            <p class="job-match__note">匹配依据是页面中已提供的事实。关键词可能因同义表达而未被识别；结果只用于浏览参考。</p>
+          </div>
+        </div>
       </section>
 
       <div class="gesture-bar section-shell"><div><strong>想试试手势浏览？</strong><span>摄像头仅在你点击开启后启用。也可用按钮、触屏或键盘切换经历。</span></div><button class="text-link" id="gesture-toggle" type="button" aria-pressed="false">开启手势模式</button><span id="gesture-status" class="gesture-status" aria-live="polite">手势未启用</span></div>
@@ -391,6 +457,33 @@
         </div>
       </section>
 
+      <section class="trade-map-section section-shell" id="trade-map" aria-labelledby="trade-map-title">
+        <div class="section-heading section-heading--stacked">
+          <div><span class="section-index">05 / TRADE CONSTELLATION</span><h2 id="trade-map-title">数字贸易经历星图</h2></div>
+          <p>点亮一个节点，看看项目、调研与竞赛之间如何连接。每个节点都能跳到对应经历。</p>
+        </div>
+        <div class="trade-map-layout">
+          <div class="trade-map__stage" aria-label="数字贸易相关经历关系图">
+            <svg class="trade-map__lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="trade-line-gradient" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6599f5"/><stop offset="1" stop-color="#ed78bd"/></linearGradient></defs>
+              <path d="M500 280 L500 74 M500 280 L178 214 M500 280 L822 214 M500 280 L315 458 M500 280 L685 458"/>
+              <circle cx="500" cy="280" r="7"/><circle cx="500" cy="74" r="4"/><circle cx="178" cy="214" r="4"/><circle cx="822" cy="214" r="4"/><circle cx="315" cy="458" r="4"/><circle cx="685" cy="458" r="4"/>
+            </svg>
+            <div class="trade-map__core"><span>TRADE</span><strong>专业 × 实践</strong><small>DATA · AI · PEOPLE</small></div>
+            <button class="trade-node trade-node--study" type="button" data-trade-node="study" aria-pressed="false"><span>01</span><strong>贸易视角</strong><small>数字化与跨境应用</small></button>
+            <button class="trade-node trade-node--ai is-active" type="button" data-trade-node="ai" aria-pressed="true"><span>02</span><strong>AI × 贸易</strong><small>项目方案与展示</small></button>
+            <button class="trade-node trade-node--research" type="button" data-trade-node="research" aria-pressed="false"><span>03</span><strong>县域调研</strong><small>实体零售数字化</small></button>
+            <button class="trade-node trade-node--award" type="button" data-trade-node="award" aria-pressed="false"><span>04</span><strong>竞赛成果</strong><small>数字贸易省二等奖</small></button>
+            <button class="trade-node trade-node--team" type="button" data-trade-node="team" aria-pressed="false"><span>05</span><strong>团队协作</strong><small>校园实践与组织</small></button>
+          </div>
+          <aside class="trade-detail" id="trade-detail" aria-live="polite">
+            <span class="trade-detail__eyebrow">SELECTED NODE / 02</span>
+            <h3>AI × 贸易</h3>
+            <p>参与「世界义乌 AI」项目的方案梳理与展示，探索 AI 与贸易场景的结合。</p>
+            <a href="#experience-research">查看项目经历 <span aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+      </section>
       <section class="about section-shell" id="about" aria-labelledby="about-title">
         <div class="about__title">
           <span class="section-index">04</span>
@@ -407,7 +500,7 @@
             连在一起。
           </p>
           <p class="reveal">
-            我就读于浙江工业大学国际经济与贸易专业，目前大三。
+            我关注数字贸易、县域商业数字化与人工智能应用。
             视觉工具是 Photoshop、Illustrator 和 After Effects，
             现在正在学习前端，希望把版式、色彩和动效带进浏览器。
           </p>
@@ -418,13 +511,13 @@
           </p>
           <p class="reveal">
             在校期间参与精弘网络与 SSDC 社团实践、社会调研和志愿服务，
-            持续将专业学习与实际问题结合。
+            持续将关注方向与实际问题结合。
           </p>
 
           <div class="about__facts reveal">
             <div>
               <span>BACKGROUND</span>
-              <strong>国际经济与贸易 · 大三</strong>
+              <strong>数字贸易 · AI 产品应用</strong>
             </div>
             <div>
               <span>TARGET ROLE</span>
@@ -440,19 +533,18 @@
 
       <section class="resume-print" id="resume-print" aria-label="张译丹一页简历">
         <header class="resume-print__header">
-          <div><p>PERSONAL RESUME · 2026</p><h1>张译丹</h1><strong>国际经济与贸易 · 数字贸易与 AI 应用</strong></div>
-          <div class="resume-print__contact">浙江工业大学<br />本科在读 · 2024—2028</div>
+          <div><p>PERSONAL RESUME · 2026</p><h1>张译丹</h1><strong>AI 产品前端 · 数字贸易应用</strong></div>
+          <div class="resume-print__contact">关注方向<br />AI 产品 · 数字贸易</div>
         </header>
         <div class="resume-print__columns">
           <div>
-            <section><h2>教育背景</h2><p><strong>浙江工业大学</strong><span>国际经济与贸易 · 本科</span></p><p>GPA 3.2 / 4.0 · 综合测评 B 级</p></section>
             <section><h2>实践与项目</h2><article><h3>“世界义乌 AI”创新项目</h3><p>围绕 AI 在市场运营、跨境沟通与出海服务中的应用，参与方案梳理与展示。</p></article><article><h3>县域实体零售数字化调研</h3><p>通过门店观察、平台信息与微信社群观察、政策资料查阅和报告撰写了解县域消费与数字经营。</p></article><article><h3>简历探索站 · 个人作品 / 开发中</h3><p>已实现交互粒子、能力证据图谱、本地关键词匹配演示与一页打印；手势为访客主动开启的实验交互，生成式 AI 接入待后续配置。</p></article></section>
             <section><h2>校园实践</h2><p>参与校级 A 类社团精弘网络与 SSDC · 校园论坛 · 资助活动组织与主持 · 志愿服务</p></section>
           </div>
           <div>
             <section><h2>竞赛与荣誉</h2><ul><li>全国大学生数字贸易大赛省级二等奖</li><li>校级“运河杯”二等奖</li></ul></section>
             <section><h2>专业技能</h2><p>Excel · Python（基础）· R · SQL · Stata（基础）<br />Wind · Bloomberg · Word / PowerPoint · CET-6<br />Photoshop · Illustrator · After Effects</p></section>
-            <section><h2>个人方向</h2><p>关注数字贸易、跨境电商与人工智能融合应用，愿意将专业学习、社会调研和项目实践结合起来。</p></section>
+            <section><h2>个人方向</h2><p>关注数字贸易、跨境电商与人工智能融合应用，愿意将调研和项目实践结合起来。</p></section>
           </div>
         </div>
         <footer><span>张译丹 · 个人简历探索站</span><span>联系信息请通过本人另行获取</span></footer>
@@ -505,8 +597,9 @@
       </p>
     </dialog>
 
-    <script src="./profile.js"></script>
-    <script src="./script.js?v=resume-graph-2026-12"></script>
+    <script src="./profile.js?v=profile-cleanup-20261211"></script>
+    <script src="./script.js?v=resume-interactive-lab-20261211"></script>
   </body>
 </html>
+
 
